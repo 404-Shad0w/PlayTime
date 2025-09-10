@@ -1,0 +1,11 @@
+name: PlayTime
+author: "! </404_SHADOW×>"
+version: 0.0.1
+api: 5.0.0
+main: shadow\Loader
+
+permissions:
+  use.perms:
+    default: true
+  op.perms:
+    default: op

@@ -1,0 +1,7 @@
+playtimes:
+  reward1:
+    time: 2000
+    rewardItems: []
+  reward2:
+    time: 2000
+    rewardItems: []
