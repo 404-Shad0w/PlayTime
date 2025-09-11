@@ -3,7 +3,6 @@
 namespace shadow\timers;
 
 use pocketmine\scheduler\Task;
-use pocketmine\item\Item;
 use pocketmine\Server;
 use shadow\Loader;
 
@@ -30,7 +29,6 @@ class TimerTask extends Task
         if ($saveCounter >= 60) {
             $loader->playTimeConfig->setAll($loader->getPlayTimeData());
             $loader->playTimeConfig->save();
-            Server::getInstance()->getLogger()->info("PlayTime data saved.");
             $saveCounter = 0;
         }
     }

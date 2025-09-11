@@ -3,15 +3,15 @@
 namespace shadow;
 
 use muqsit\invmenu\InvMenuHandler;
-use pocketmine\plugin\PluginBase;
-use pocketmine\utils\Config;
-use pocketmine\utils\SingletonTrait;
 use pocketmine\event\Listener;
 use pocketmine\event\player\PlayerJoinEvent;
 use pocketmine\event\player\PlayerQuitEvent;
+use pocketmine\plugin\PluginBase;
+use pocketmine\utils\Config;
+use pocketmine\utils\SingletonTrait;
 use shadow\timers\commands\RewardsCommand;
 use shadow\timers\commands\SetRewardCommand;
-use shadow\timers\TimerManager;
+use shadow\timers\TimerTask;
 
 class Loader extends PluginBase implements Listener
 {
@@ -37,8 +37,12 @@ class Loader extends PluginBase implements Listener
         $this->playTimeConfig = new Config($this->getDataFolder() . "playtime.json", Config::JSON);
         $this->playTimeData = $this->playTimeConfig->getAll();
 
-        new TimerManager();
+        if (!is_array($this->playTimeData)) {
+            $this->playTimeData = [];
+        }
 
+
+        Loader::getInstance()->getScheduler()->scheduleRepeatingTask(new TimerTask(), 20);
         $this->getServer()->getPluginManager()->registerEvents($this, $this);
         $this->getServer()->getCommandMap()->registerAll('playtime', [
             new SetRewardCommand(),
@@ -57,7 +61,7 @@ class Loader extends PluginBase implements Listener
         $player = $event->getPlayer();
         $name = $player->getName();
         if (!isset($this->playTimeData[$name])) {
-            $this->playTimeData[$name] = 0;
+            $this->playTimeData[$name] = ["playTime" => 0, "last_claim" => []];
         }
     }
 
