@@ -70,7 +70,7 @@ $secondsPlayed = $playtimeData['playTime'];
 
 ## 👨‍💻 Author
 
-Developed by 404\_SHADOW×
+Developed by ! </404_SHADOW×>
 Optimized for efficiency, discretion, and full control.
 
 ---
