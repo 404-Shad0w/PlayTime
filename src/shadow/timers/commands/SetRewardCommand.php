@@ -9,7 +9,6 @@ use pocketmine\command\CommandSender;
 use pocketmine\inventory\Inventory;
 use pocketmine\player\Player;
 use pocketmine\utils\TextFormat;
-use pocketmine\item\Item;
 use shadow\Loader;
 use shadow\serialize\Serialize;
 
