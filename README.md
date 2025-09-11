@@ -1,5 +1,5 @@
 ---
- 
+
 # ⏱️ PlayTime – Automatic Playtime Tracker for PocketMine-MP
 
 **PlayTime** is a minimalist plugin for PocketMine-MP that automatically tracks the total time each player spends online. It requires no commands or configuration: just install it and it starts tracking.
